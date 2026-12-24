@@ -198,7 +198,7 @@ xchg(uint volatile *addr, uint newval)
 {
 	uint res;
 
-	asm volatile("lock xchgl %0, %1;" : "+m"(*addr), "=a"(res) : "1"(newval) : "cc");
+	asm volatile("lock xchgl %0, %1;" : "+m"(*addr), "=a"(res) : "1"(newval) : "cc", "memory");
 	return (res);
 }
 
